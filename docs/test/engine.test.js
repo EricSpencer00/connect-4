@@ -1,4 +1,4 @@
-// node web/test/engine.test.js : engine vs brute force on random late positions, plus speed.
+// node docs/test/engine.test.js : engine vs brute force on random late positions, plus speed.
 const { C4Engine } = require("../engine.js");
 const E = C4Engine(), MATE = E.MATE;
 
