@@ -56,7 +56,22 @@ This implementation includes a dataset-based AI option that uses John Tromp's Co
   - `Connect4.tla` - TLA+ specification for formal verification
   - `Connect4.v` - Coq implementation for theorem proving
 
-## Getting Started
+## Play
+
+Open `web/index.html` in a browser. No install, no build, no server.
+
+- Drop discs by clicking a column or pressing `1`–`7`.
+- Engine plaque streams depth, node count, speed, evaluation and the principal variation, Stockfish-style.
+- Moves use chess notation: file `a`–`g`, rank `1`–`6` (`d1` is the first disc in the centre).
+- The scoresheet grades every move (`!!` `!` `?!` `?` `??`); at the end of the game it shows accuracy for both sides.
+- Results read `1–0`, `0–1`, `½–½`. Red moves first.
+- `Hint` (`h`) shows the engine's score for every column; `Analysis` (`a`) lets you play both sides with the engine running; `←` `→` step through the game; `u` takes back.
+- Levels 1–8. Level 8 thinks 2.5 s a move and plays perfectly once it can see to the end of the game.
+
+The engine (`web/engine.js`) is a bitboard negamax with alpha-beta, a transposition table, threat-ordered moves, forced-move extensions and iterative deepening, running in a Web Worker at about 3M positions a second. `node web/test/engine.test.js` checks its scores against brute force on 300 random late positions.
+
+## Python tools
+
 
 1. Install the required Python packages:
    ```

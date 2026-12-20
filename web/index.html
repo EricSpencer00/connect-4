@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect 4</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="table">
+  <section class="play">
+    <div class="evalbar" id="evalbar" title="Evaluation">
+      <div class="evalfill" id="evalfill"></div>
+      <span class="evaltext" id="evaltext">0.0</span>
+    </div>
+    <div class="boardwrap">
+      <div class="hints" id="hints"></div>
+      <div class="board" id="board">
+        <div class="discs" id="discs"></div>
+        <div class="front"></div>
+        <div class="cols" id="cols"></div>
+      </div>
+      <div class="files"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="plaque">
+      <div class="engine-head">
+        <span class="engine-eval" id="engEval">0.0</span>
+        <span class="engine-stats" id="engStats"></span>
+      </div>
+      <div class="engine-pv" id="engPv"></div>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="sheet">
+      <ol class="moves" id="moves"></ol>
+      <div class="review" id="review" hidden></div>
+    </div>
+
+    <div class="controls">
+      <button id="btnNew">New game</button>
+      <button id="btnBack" title="Takeback">Takeback</button>
+      <button id="btnHint" title="Hint (h)">Hint</button>
+      <button id="btnAnalyse" class="toggle" title="Analysis (a)">Analysis</button>
+      <button id="btnPrev" class="nav" title="Previous (←)">&#9664;</button>
+      <button id="btnNext" class="nav" title="Next (→)">&#9654;</button>
+    </div>
+  </aside>
+</main>
+
+<dialog id="newDialog">
+  <form method="dialog">
+    <h2>New game</h2>
+    <fieldset class="sides">
+      <label><input type="radio" name="side" value="0"><span class="chip red"></span>Red</label>
+      <label><input type="radio" name="side" value="r"><span class="chip half"></span>Random</label>
+      <label><input type="radio" name="side" value="1"><span class="chip amber"></span>Amber</label>
+    </fieldset>
+    <label class="level">Level <output id="levelOut">8</output>
+      <input type="range" name="level" id="levelIn" min="1" max="8" value="8">
+    </label>
+    <menu>
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="primary">Play</button>
+    </menu>
+  </form>
+</dialog>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
