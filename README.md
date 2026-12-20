@@ -58,7 +58,7 @@ This implementation includes a dataset-based AI option that uses John Tromp's Co
 
 ## Play
 
-Open `web/index.html` in a browser. No install, no build, no server.
+Play at https://ericspencer00.github.io/connect-4/ or open `docs/index.html` locally. Plain JavaScript: no install, no build, no server.
 
 - Drop discs by clicking a column or pressing `1`–`7`.
 - Engine plaque streams depth, node count, speed, evaluation and the principal variation, Stockfish-style.
@@ -68,7 +68,7 @@ Open `web/index.html` in a browser. No install, no build, no server.
 - `Hint` (`h`) shows the engine's score for every column; `Analysis` (`a`) lets you play both sides with the engine running; `←` `→` step through the game; `u` takes back.
 - Levels 1–8. Level 8 thinks 2.5 s a move and plays perfectly once it can see to the end of the game.
 
-The engine (`web/engine.js`) is a bitboard negamax with alpha-beta, a transposition table, threat-ordered moves, forced-move extensions and iterative deepening, running in a Web Worker at about 3M positions a second. `node web/test/engine.test.js` checks its scores against brute force on 300 random late positions.
+The engine (`docs/engine.js`) is a bitboard negamax with alpha-beta, a transposition table, threat-ordered moves, forced-move extensions and iterative deepening, running in a Web Worker at about 3M positions a second. `node docs/test/engine.test.js` checks its scores against brute force on 300 random late positions.
 
 ## Python tools
 
