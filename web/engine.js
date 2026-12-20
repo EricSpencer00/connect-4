@@ -257,7 +257,8 @@ function C4Engine() {
       order.sort((a, b) => scores[b] - scores[a] || ORDER.indexOf(a) - ORDER.indexOf(b));
       const best = order[0];
       const ms = Date.now() - start;
-      const solved = d >= SIZE - moves || order.every((c) => Math.abs(scores[c]) > MATE - 100);
+      // a mate at ply p is proven shortest once the nominal depth reaches p
+      const solved = d >= SIZE - moves || order.every((c) => Math.abs(scores[c]) > MATE - 100 && MATE - Math.abs(scores[c]) <= d);
       result = { depth: d, scores, best, pv: pvFrom(best), nodes, nps: Math.round(nodes / Math.max(ms, 1) * 1000), ms, solved };
       onInfo && onInfo(result);
       if (solved) break;
